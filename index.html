@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haustypen – verschiedene Wohnformen in Deutschland, Österreich und der Schweiz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#E6DDD0',
+            tealbrand: {
+              50: '#eef7f8',
+              100: '#d4eaed',
+              200: '#add6dc',
+              500: '#288692',
+              600: '#1F6E78',
+              700: '#185760',
+            },
+            terracotta: {
+              50: '#fdf3f0',
+              100: '#fae3dc',
+              200: '#f5c4b6',
+              500: '#E07A5F',
+              600: '#cc6347',
+              700: '#aa4d34',
+            },
+            sage: {
+              50: '#f2f7ef',
+              100: '#e0edd9',
+              200: '#c2dbb5',
+              500: '#6A994E',
+              600: '#557d3d',
+              700: '#436330',
+            },
+            mutedslate: {
+              50: '#f1f5f8',
+              100: '#dfe8ef',
+              200: '#bfd1df',
+              500: '#577590',
+              600: '#465f76',
+              700: '#384c5e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-tealbrand-200 selection:text-tealbrand-700">
+
+  <!-- Hidden Multi-File Input for Loading Teacher's 7 Local Images -->
+  <input
+    type="file"
+    id="photo-upload-input"
+    multiple
+    accept="image/*"
+    class="hidden"
+  />
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-sand shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-tealbrand-600 bg-tealbrand-50 px-3 py-1 rounded-full border border-tealbrand-200">
+              Wortschatzspiel · Niveau A2–B1
+            </span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-tealbrand-600 tracking-tight leading-none">
+            HAUSTYPEN
+          </h1>
+          <p class="font-display text-base sm:text-lg font-medium text-terracotta-500 mt-1">
+            verschiedene Wohnformen in Deutschland, Österreich und der Schweiz
+          </p>
+        </div>
+
+        <!-- Photo Loader Utility & Status -->
+        <div class="flex flex-wrap items-center gap-3 self-start lg:self-center">
+          <span id="photo-status-badge" class="text-xs font-semibold text-mutedslate-600 bg-mutedslate-50 border border-mutedslate-200 px-3 py-1.5 rounded-xl">
+            Ansicht: Illustrationen
+          </span>
+          <button
+            type="button"
+            id="btn-load-photos"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-700 border border-tealbrand-200 font-display font-semibold text-sm transition-colors cursor-pointer shadow-xs"
+            title="Lade deine 7 eigenen JPG-Bilder direkt von deinem Computer"
+          >
+            <svg class="w-4 h-4 text-tealbrand-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Eigene Fotos laden
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Game Container -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Upload Notification Toast (when user loads local photos) -->
+    <div id="upload-toast" class="hidden mb-5 rounded-2xl bg-sage-50 border border-sage-200 px-4 py-3 text-sm font-semibold text-sage-700 flex items-center justify-between gap-3 animate-fade-in">
+      <span id="upload-toast-text">Fotos wurden erfolgreich geladen!</span>
+      <button type="button" id="btn-close-toast" class="text-sage-700 hover:text-sage-900 font-bold px-2 cursor-pointer">✕</button>
+    </div>
+
+    <!-- Progress Bar Card -->
+    <section id="progress-section" class="bg-white rounded-2xl border border-sand shadow-xs p-4 sm:p-5 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <span id="progress-label" class="font-display text-lg sm:text-xl font-semibold text-tealbrand-700">
+          Aufgabe 1 von 7
+        </span>
+        <span id="solved-badge" class="text-xs sm:text-sm font-semibold text-sage-700 bg-sage-50 border border-sage-200 px-3 py-1 rounded-full">
+          0 von 7 gelöst
+        </span>
+      </div>
+
+      <!-- Continuous Progress Bar -->
+      <div class="w-full h-3 bg-cream border border-sand rounded-full overflow-hidden mb-3">
+        <div
+          id="progress-bar-fill"
+          class="h-full bg-tealbrand-600 rounded-full transition-all duration-300"
+          style="width: 14.28%;"
+        ></div>
+      </div>
+
+      <!-- Clickable Step Pills -->
+      <div id="step-pills" class="grid grid-cols-7 gap-1.5 sm:gap-2.5" aria-label="Aufgabennavigation"></div>
+    </section>
+
+    <!-- Active Exercise Card -->
+    <section id="game-card" class="bg-white rounded-3xl border border-sand shadow-md overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Left Column: Image Frame -->
+        <div class="lg:col-span-7 bg-cream/80 border-b lg:border-b-0 lg:border-r border-sand p-4 sm:p-6 flex flex-col items-center justify-center relative min-h-[290px] sm:min-h-[380px] lg:min-h-[470px]">
+          <div class="w-full h-full flex items-center justify-center rounded-2xl overflow-hidden bg-white border border-sand shadow-xs relative">
+            <!-- Real Photo (loads from local folder or user upload) -->
+            <img
+              id="house-photo"
+              src=""
+              alt="Haustyp – Wohnform"
+              class="hidden w-full h-full max-h-[440px] object-cover"
+            />
+            <!-- Architectural SVG Fallback (displays automatically if local file isn't accessible in sandbox) -->
+            <div id="house-svg-container" class="w-full h-full flex items-center justify-center p-2 sm:p-4">
+              <!-- Injected dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Subtle helper link below frame when using SVG fallback -->
+          <div id="fallback-hint-bar" class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500 text-center">
+            <span>Möchtest du deine eigenen JPG-Dateien anzeigen?</span>
+            <button
+              type="button"
+              id="btn-inline-load-photos"
+              class="font-bold text-tealbrand-600 hover:text-tealbrand-700 underline cursor-pointer"
+            >
+              Hier 7 Fotos auswählen
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Controls -->
+        <div class="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between bg-white">
+          <div>
+            <!-- Instruction -->
+            <h2 class="font-display text-lg sm:text-xl font-semibold text-slate-800 leading-snug mb-5">
+              Erkenne die Wohnform und trage das passende Wort ein!
+            </h2>
+
+            <!-- Article + Letter Slots (Underscores) -->
+            <div class="mb-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-mutedslate-600">
+                  Artikel &amp; Buchstaben
+                </span>
+                <span id="char-count-badge" class="text-xs font-semibold text-tealbrand-700 bg-tealbrand-50 px-2.5 py-0.5 rounded-full border border-tealbrand-200">
+                  15 Buchstaben
+                </span>
+              </div>
+
+              <div class="bg-cream border border-sand rounded-2xl p-4">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span id="fixed-article" class="font-display text-2xl sm:text-[1.7rem] font-bold text-tealbrand-600 select-none">
+                    das
+                  </span>
+                  <div
+                    id="letter-slots"
+                    class="flex flex-wrap items-center gap-1 sm:gap-1.5"
+                    aria-label="Buchstabenplätze"
+                  >
+                    <!-- Individual underscore/letter slots rendered by JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Answer Text Input -->
+            <div class="mb-4">
+              <label for="word-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Deine Antwort:
+              </label>
+              <div
+                id="input-box-wrapper"
+                class="flex items-stretch rounded-2xl border-2 border-tealbrand-200 focus-within:border-tealbrand-600 focus-within:ring-4 focus-within:ring-tealbrand-100 bg-white overflow-hidden transition-all"
+              >
+                <span class="inline-flex items-center px-3.5 bg-tealbrand-50 text-tealbrand-700 font-display font-semibold text-lg border-r border-tealbrand-100 select-none">
+                  das
+                </span>
+                <input
+                  type="text"
+                  id="word-input"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="Wort eingeben..."
+                  class="w-full px-3.5 py-3 text-base sm:text-lg font-semibold text-slate-900 placeholder-slate-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Action Buttons: Prüfen!, Hilfe!, Lösung -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5">
+              <button
+                type="button"
+                id="btn-pruefen"
+                class="sm:col-span-3 lg:col-span-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 active:bg-sage-700 text-white font-display font-semibold text-base shadow-sm transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Prüfen!</span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-hilfe"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 active:bg-terracotta-700 text-white font-display font-semibold text-base shadow-sm transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Hilfe!</span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-loesung"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl bg-mutedslate-500 hover:bg-mutedslate-600 active:bg-mutedslate-700 text-white font-display font-semibold text-base shadow-sm transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span>Lösung</span>
+              </button>
+            </div>
+
+            <!-- Feedback, Hint & Solution Panels -->
+            <div class="space-y-3">
+              <!-- Check Feedback Banner -->
+              <div
+                id="feedback-banner"
+                class="hidden rounded-2xl p-3.5 text-sm sm:text-base font-bold border animate-fade-in"
+                role="status"
+                aria-live="polite"
+              ></div>
+
+              <!-- Hilfe! Scrambled Letters Panel -->
+              <div
+                id="hilfe-panel"
+                class="hidden rounded-2xl bg-terracotta-50 border border-terracotta-200 p-4 animate-fade-in"
+              >
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">
+                    Hilfe – Buchstaben gemischt
+                  </span>
+                  <button
+                    type="button"
+                    id="btn-reshuffle"
+                    class="text-xs font-bold text-terracotta-600 hover:text-terracotta-700 underline cursor-pointer"
+                  >
+                    Neu mischen
+                  </button>
+                </div>
+                <p
+                  id="scrambled-output"
+                  class="font-display text-lg sm:text-xl font-bold tracking-[0.2em] text-terracotta-700 break-words leading-relaxed"
+                ></p>
+              </div>
+
+              <!-- Lösung Panel -->
+              <div
+                id="loesung-panel"
+                class="hidden rounded-2xl bg-mutedslate-50 border border-mutedslate-200 p-4 animate-fade-in"
+              >
+                <span class="block text-xs font-bold uppercase tracking-wider text-mutedslate-600 mb-1">
+                  Richtige Lösung
+                </span>
+                <p
+                  id="loesung-output"
+                  class="font-display text-xl sm:text-2xl font-bold text-mutedslate-700"
+                ></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation: Zurück & Nächste Aufgabe > -->
+          <div class="pt-6 mt-6 border-t border-sand flex items-center justify-between gap-3">
+            <button
+              type="button"
+              id="btn-zurueck"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-sand bg-cream hover:bg-amber-100/70 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-display font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Zurück</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-weiter"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-display font-semibold text-sm sm:text-base shadow-sm transition-colors cursor-pointer"
+            >
+              <span id="btn-weiter-text">Nächste Aufgabe &gt;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Celebratory Completion Screen -->
+    <section
+      id="completion-screen"
+      class="hidden bg-white rounded-3xl border border-sand shadow-md p-6 sm:p-10 text-center animate-fade-in"
+    >
+      <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center border-2 border-sage-200">
+        <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-tealbrand-600 mb-3">
+        Super! Du hast alle Wörter geschafft!
+      </h2>
+      <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+        Ausgezeichnet! Du hast alle sieben Wohnformen in Deutschland, Österreich und der Schweiz richtig erkannt.
+      </p>
+
+      <!-- Summary Vocabulary Cards -->
+      <div class="max-w-4xl mx-auto mb-8 text-left">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-mutedslate-600 mb-3 text-center">
+          Alle 7 Haustypen im Überblick
+        </h3>
+        <div id="summary-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          id="btn-back-to-tasks"
+          class="px-5 py-3 rounded-2xl border border-sand bg-cream hover:bg-amber-100/70 text-slate-700 font-display font-semibold text-base transition-colors cursor-pointer"
+        >
+          Aufgaben ansehen
+        </button>
+        <button
+          type="button"
+          id="btn-nochmal"
+          class="px-7 py-3 rounded-2xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-display font-semibold text-base shadow-sm transition-colors cursor-pointer"
+        >
+          Nochmal spielen
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-xs text-slate-500">
+    Deutsch als Fremdsprache (DaF) · Niveau A2–B1 · Haustypen in D-A-CH
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Exact 7 Vocabulary Items with Architectural SVG Fallbacks
+      const ITEMS = [
+        {
+          key: 'einfamilienhaus',
+          article: 'das',
+          word: 'Einfamilienhaus',
+          localFiles: ['Einfamilienhaus.jpg', 'Einfamilienhaus.jfif'],
+          uploadedUrl: null,
+          svg: `
+            <svg viewBox="0 0 600 400" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#cbe7f8"/>
+                  <stop offset="100%" stop-color="#eef7fc"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="400" fill="url(#sky1)"/>
+              <!-- Trees -->
+              <circle cx="85" cy="230" r="55" fill="#6A994E"/>
+              <circle cx="125" cy="245" r="45" fill="#557d3d"/>
+              <circle cx="515" cy="235" r="52" fill="#6A994E"/>
+              <!-- Lawn -->
+              <rect y="305" width="600" height="95" fill="#7cb356"/>
+              <rect y="305" width="600" height="12" fill="#6A994E"/>
+              <!-- Detached Single-Family House -->
+              <rect x="195" y="185" width="210" height="125" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <!-- Yellow Accent Wall -->
+              <rect x="275" y="232" width="50" height="78" fill="#eae065"/>
+              <!-- Gable Roof -->
+              <polygon points="180,188 300,85 420,188" fill="#334155"/>
+              <polygon points="195,188 300,98 405,188" fill="#f8fafc"/>
+              <!-- Windows & Patio Doors -->
+              <rect x="242" y="138" width="34" height="36" rx="2" fill="#38bdf8" stroke="#475569" stroke-width="3"/>
+              <rect x="324" y="138" width="34" height="36" rx="2" fill="#38bdf8" stroke="#475569" stroke-width="3"/>
+              <rect x="225" y="232" width="44" height="74" fill="#bae6fd" stroke="#475569" stroke-width="3"/>
+              <rect x="331" y="232" width="44" height="74" fill="#bae6fd" stroke="#475569" stroke-width="3"/>
+              <!-- Garden Umbrella & Flowers -->
+              <line x1="145" y1="230" x2="145" y2="308" stroke="#64748b" stroke-width="3"/>
+              <polygon points="95,232 145,205 195,232" fill="#f5f0e6" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="430" cy="312" r="14" fill="#e07a5f"/>
+              <circle cx="452" cy="316" r="12" fill="#d946ef"/>
+              <circle cx="170" cy="316" r="13" fill="#e07a5f"/>
+            </svg>`
+        },
+        {
+          key: 'reihenhaus',
+          article: 'das',
+          word: 'Reihenhaus',
+          localFiles: ['Reihenhaus.jpg', 'Reihenhaus.jfif'],
+          uploadedUrl: null,
+          svg: `
+            <svg viewBox="0 0 600 400" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="400" fill="#d8eefb"/>
+              <rect y="315" width="600" height="85" fill="#d6c7b2"/>
+              <!-- House 1 (Cream) -->
+              <rect x="55" y="160" width="115" height="155" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+              <polygon points="50,160 112,95 175,160" fill="#9a3412"/>
+              <rect x="75" y="245" width="32" height="70" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <rect x="122" y="185" width="30" height="35" fill="#7dd3fc" stroke="#475569" stroke-width="2"/>
+              <!-- House 2 (Yellow) -->
+              <rect x="170" y="160" width="115" height="155" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+              <polygon points="165,160 227,95 290,160" fill="#7c2d12"/>
+              <rect x="190" y="245" width="32" height="70" fill="#475569"/>
+              <rect x="236" y="185" width="30" height="35" fill="#7dd3fc" stroke="#475569" stroke-width="2"/>
+              <rect x="190" y="185" width="30" height="35" fill="#7dd3fc" stroke="#475569" stroke-width="2"/>
+              <!-- House 3 (Soft Yellow) -->
+              <rect x="285" y="160" width="115" height="155" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+              <polygon points="280,160 342,95 405,160" fill="#9a3412"/>
+              <rect x="305" y="245" width="32" height="70" fill="#475569"/>
+              <rect x="350" y="185" width="30" height="35" fill="#7dd3fc" stroke="#475569" stroke-width="2"/>
+              <!-- House 4 (Sky Blue) -->
+              <rect x="400" y="160" width="115" height="155" fill="#60a5fa" stroke="#2563eb" stroke-width="2"/>
+              <polygon points="395,160 457,95 520,160" fill="#7c2d12"/>
+              <rect x="420" y="245" width="32" height="70" fill="#1e3a8a"/>
+              <rect x="465" y="185" width="30" height="35" fill="#bae6fd" stroke="#1e3a8a" stroke-width="2"/>
+              <!-- Bushes -->
+              <circle cx="285" cy="308" r="18" fill="#6A994E"/>
+              <circle cx="400" cy="308" r="18" fill="#6A994E"/>
+            </svg>`
+        },
+        {
+          key: 'mehrfamilienhaus',
+          article: 'das',
+          word: 'Mehrfamilienhaus',
+          localFiles: ['Mehrfamilienhaus.jpg', 'Mehrfamilienhaus.jfif'],
+          uploadedUrl: null,
+          svg: `
+            <svg viewBox="0 0 600 400" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="400" fill="#dbeafe"/>
+              <rect y="325" width="600" height="75" fill="#94a3b8"/>
+              <!-- 4-Story Apartment Building -->
+              <rect x="115" y="95" width="370" height="230" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="105" y="83" width="390" height="14" fill="#475569"/>
+              <!-- Windows & Glass Balconies (4 Floors) -->
+              <g fill="#bae6fd" stroke="#475569" stroke-width="2">
+                <rect x="145" y="115" width="42" height="32"/><rect x="145" y="165" width="42" height="32"/>
+                <rect x="145" y="215" width="42" height="32"/><rect x="145" y="265" width="42" height="32"/>
+                <rect x="413" y="115" width="42" height="32"/><rect x="413" y="165" width="42" height="32"/>
+                <rect x="413" y="215" width="42" height="32"/><rect x="413" y="265" width="42" height="32"/>
+              </g>
+              <!-- Center Entrance & Balconies -->
+              <rect x="275" y="262" width="50" height="63" fill="#334155"/>
+              <g fill="#e0f2fe" stroke="#0284c7" stroke-width="2">
+                <rect x="215" y="128" width="65" height="22" rx="2"/><rect x="320" y="128" width="65" height="22" rx="2"/>
+                <rect x="215" y="178" width="65" height="22" rx="2"/><rect x="320" y="178" width="65" height="22" rx="2"/>
+                <rect x="215" y="228" width="65" height="22" rx="2"/><rect x="320" y="228" width="65" height="22" rx="2"/>
+              </g>
+            </svg>`
+        },
+        {
+          key: 'hochhaus',
+          article: 'das',
+          word: 'Hochhaus',
+          localFiles: ['Hochhaus.jpg', 'Hochhaus.jfif'],
+          uploadedUrl: null,
+          svg: `
+            <svg viewBox="0 0 600 400" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="400" fill="#bae6fd"/>
+              <!-- Green Trees at Base -->
+              <circle cx="90" cy="340" r="55" fill="#557d3d"/>
+              <circle cx="510" cy="340" r="60" fill="#6A994E"/>
+              <!-- High-rise Tower -->
+              <rect x="195" y="30" width="210" height="370" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+              <rect x="215" y="16" width="170" height="16" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+              <!-- Dense Grid of Windows & Balconies -->
+              <g fill="#334155">
+                <rect x="212" y="48" width="24" height="16"/><rect x="248" y="48" width="24" height="16"/><rect x="328" y="48" width="24" height="16"/><rect x="364" y="48" width="24" height="16"/>
+                <rect x="212" y="80" width="24" height="16"/><rect x="248" y="80" width="24" height="16"/><rect x="328" y="80" width="24" height="16"/><rect x="364" y="80" width="24" height="16"/>
+                <rect x="212" y="112" width="24" height="16"/><rect x="248" y="112" width="24" height="16"/><rect x="328" y="112" width="24" height="16"/><rect x="364" y="112" width="24" height="16"/>
+                <rect x="212" y="144" width="24" height="16"/><rect x="248" y="144" width="24" height="16"/><rect x="328" y="144" width="24" height="16"/><rect x="364" y="144" width="24" height="16"/>
+                <rect x="212" y="176" width="24" height="16"/><rect x="248" y="176" width="24" height="16"/><rect x="328" y="176" width="24" height="16"/><rect x="364" y="176" width="24" height="16"/>
+                <rect x="212" y="208" width="24" height="16"/><rect x="248" y="208" width="24" height="16"/><rect x="328" y="208" width="24" height="16"/><rect x="364" y="208" width="24" height="16"/>
+                <rect x="212" y="240" width="24" height="16"/><rect x="248" y="240" width="24" height="16"/><rect x="328" y="240" width="24" height="16"/><rect x="364" y="240" width="24" height="16"/>
+                <rect x="212" y="272" width="24" height="16"/><rect x="248" y="272" width="24" height="16"/><rect x="328" y="272" width="24" height="16"/><rect x="364" y="272" width="24" height="16"/>
+                <rect x="212" y="304" width="24" height="16"/><rect x="248" y="304" width="24" height="16"/><rect x="328" y="304" width="24" height="16"/><rect x="364" y="304" width="24" height="16"/>
+                <rect x="212" y="336" width="24" height="16"/><rect x="248" y="336" width="24" height="16"/><rect x="328" y="336" width="24" height="16"/><rect x="364" y="336" width="24" height="16"/>
+              </g>
+              <!-- Center Balcony Stack -->
+              <g fill="#ffffff" stroke="#64748b" stroke-width="1.5">
+                <rect x="282" y="46" width="36" height="18"/><rect x="282" y="78" width="36" height="18"/>
+                <rect x="282" y="110" width="36" height="18"/><rect x="282" y="142" width="36" height="18"/>
+                <rect x="282" y="174" width="36" height="18"/><rect x="282" y="206" width="36" height="18"/>
+                <rect x="282" y="238" width="36" height="18"/><rect x="282" y="270" width="36" height="18"/>
+                <rect x="282" y="302" width="36" height="18"/><rect x="282" y="334" width="36" height="18"/>
+              </g>
+            </svg>`
+        },
+        {
+          key: 'bauernhaus',
+          article: 'das',
+          word: 'Bauernhaus',
+          localFiles: ['Bauernhaus.jpg', 'Bauernhaus.jfif'],
+          uploadedUrl: null,
+          svg: `
+            <svg viewBox="0 0 600 400" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="400" fill="#d9effc"/>
+              <!-- Alpine Mountains -->
+              <polygon points="0,280 95,185 190,280" fill="#94a3b8"/>
+              <polygon points="95,185 70,210 120,210" fill="#ffffff"/>
+              <!-- Meadow & Wooden Fence -->
+              <rect y="275" width="600" height="125" fill="#7cb356"/>
+              <line x1="20" y1="345" x2="580" y2="345" stroke="#78350f" stroke-width="6"/>
+              <line x1="20" y1="368" x2="580" y2="368" stroke="#78350f" stroke-width="6"/>
+              <!-- White Farmhouse Body -->
+              <rect x="165" y="165" width="270" height="120" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <!-- Wide Overhanging Alpine Roof -->
+              <polygon points="130,170 300,82 470,170" fill="#451a03"/>
+              <polygon points="165,170 300,98 435,170" fill="#78350f"/>
+              <!-- Wooden Balcony & Red Geraniums -->
+              <rect x="155" y="205" width="290" height="18" fill="#78350f"/>
+              <g fill="#dc2626">
+                <circle cx="180" cy="203" r="8"/><circle cx="205" cy="203" r="9"/><circle cx="230" cy="203" r="8"/>
+                <circle cx="280" cy="203" r="9"/><circle cx="315" cy="203" r="8"/><circle cx="365" cy="203" r="9"/><circle cx="405" cy="203" r="8"/>
+              </g>
+              <!-- Door & Green Shutters -->
+              <rect x="282" y="232" width="36" height="53" fill="#78350f"/>
+              <rect x="210" y="236" width="32" height="30" fill="#38bdf8" stroke="#166534" stroke-width="4"/>
+              <rect x="358" y="236" width="32" height="30" fill="#38bdf8" stroke="#166534" stroke-width="4"/>
+            </svg>`
+        },
+        {
+          key: 'fachwerkhaus',
+          article: 'das',
+          word: 'Fachwerkhaus',
+          localFiles: ['Fachwerkhaus.jpg', 'Fachwerkhaus.jfif'],
+          uploadedUrl: null,
+          svg: `
+            <svg viewBox="0 0 600 400" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="400" fill="#cbe6f9"/>
+              <circle cx="105" cy="240" r="65" fill="#557d3d"/>
+              <circle cx="495" cy="230" r="68" fill="#6A994E"/>
+              <rect y="330" width="600" height="70" fill="#7cb356"/>
+              <!-- Half-Timbered Facade -->
+              <rect x="180" y="175" width="240" height="158" fill="#fefce8" stroke="#5c2d16" stroke-width="5"/>
+              <!-- Steep Tiled Roof & Gable -->
+              <polygon points="165,175 300,52 435,175" fill="#b45309" stroke="#5c2d16" stroke-width="4"/>
+              <polygon points="185,175 300,68 415,175" fill="#fefce8"/>
+              <!-- Timber Beams (Fachwerk) -->
+              <g stroke="#5c2d16" stroke-width="6">
+                <line x1="180" y1="228" x2="420" y2="228"/>
+                <line x1="180" y1="280" x2="420" y2="280"/>
+                <line x1="240" y1="175" x2="240" y2="333"/>
+                <line x1="300" y1="68" x2="300" y2="333"/>
+                <line x1="360" y1="175" x2="360" y2="333"/>
+                <line x1="215" y1="145" x2="385" y2="145"/>
+                <line x1="180" y1="228" x2="240" y2="175"/>
+                <line x1="420" y1="228" x2="360" y2="175"/>
+              </g>
+              <!-- Green Shutters, Windows & Flower Boxes -->
+              <rect x="200" y="190" width="26" height="28" fill="#38bdf8" stroke="#15803d" stroke-width="4"/>
+              <rect x="287" y="190" width="26" height="28" fill="#38bdf8" stroke="#15803d" stroke-width="4"/>
+              <rect x="374" y="190" width="26" height="28" fill="#38bdf8" stroke="#15803d" stroke-width="4"/>
+              <rect x="284" y="284" width="32" height="49" fill="#15803d"/>
+              <g fill="#e11d48">
+                <circle cx="213" cy="220" r="6"/><circle cx="300" cy="220" r="6"/><circle cx="387" cy="220" r="6"/>
+              </g>
+            </svg>`
+        },
+        {
+          key: 'backsteinhaus',
+          article: 'das',
+          word: 'Backsteinhaus',
+          localFiles: ['Backsteinhaus.jpg', 'Backsteinhaus.jfif'],
+          uploadedUrl: null,
+          svg: `
+            <svg viewBox="0 0 600 400" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="400" fill="#e2e8f0"/>
+              <rect y="325" width="600" height="75" fill="#64748b"/>
+              <!-- Red Brick Main House -->
+              <rect x="135" y="195" width="330" height="130" fill="#9f3a26" stroke="#7c2d12" stroke-width="3"/>
+              <!-- Pitched Orange-Red Tile Roof -->
+              <polygon points="120,198 180,95 420,95 480,198" fill="#c25934" stroke="#7c2d12" stroke-width="3"/>
+              <!-- Central Brick Dormer Gable -->
+              <rect x="245" y="125" width="110" height="200" fill="#a83f2b" stroke="#7c2d12" stroke-width="2"/>
+              <polygon points="235,128 300,65 365,128" fill="#a83f2b" stroke="#c25934" stroke-width="5"/>
+              <!-- White-Framed Windows -->
+              <g fill="#1e293b" stroke="#ffffff" stroke-width="4">
+                <rect x="266" y="142" width="26" height="42"/>
+                <rect x="308" y="142" width="26" height="42"/>
+                <rect x="162" y="232" width="28" height="46"/>
+                <rect x="202" y="232" width="28" height="46"/>
+                <rect x="370" y="232" width="28" height="46"/>
+                <rect x="410" y="232" width="28" height="46"/>
+              </g>
+              <!-- Dark Green Front Door -->
+              <rect x="280" y="245" width="40" height="80" fill="#14532d" stroke="#ffffff" stroke-width="3"/>
+            </svg>`
+        }
+      ];
+
+      // 2. Application State
+      let currentIndex = 0;
+      const state = ITEMS.map((item) => ({
+        input: '',
+        status: null, // 'correct' | 'incorrect' | null
+        solved: false,
+        showHelp: false,
+        scrambled: scrambleWord(item.word),
+        showSolution: false
+      }));
+
+      // 3. DOM References
+      const photoUploadInput = document.getElementById('photo-upload-input');
+      const btnLoadPhotos = document.getElementById('btn-load-photos');
+      const btnInlineLoadPhotos = document.getElementById('btn-inline-load-photos');
+      const photoStatusBadge = document.getElementById('photo-status-badge');
+      const uploadToast = document.getElementById('upload-toast');
+      const uploadToastText = document.getElementById('upload-toast-text');
+      const btnCloseToast = document.getElementById('btn-close-toast');
+
+      const progressSection = document.getElementById('progress-section');
+      const progressLabel = document.getElementById('progress-label');
+      const solvedBadge = document.getElementById('solved-badge');
+      const progressBarFill = document.getElementById('progress-bar-fill');
+      const stepPills = document.getElementById('step-pills');
+
+      const gameCard = document.getElementById('game-card');
+      const housePhoto = document.getElementById('house-photo');
+      const houseSvgContainer = document.getElementById('house-svg-container');
+      const fallbackHintBar = document.getElementById('fallback-hint-bar');
+
+      const charCountBadge = document.getElementById('char-count-badge');
+      const fixedArticle = document.getElementById('fixed-article');
+      const letterSlots = document.getElementById('letter-slots');
+      const inputBoxWrapper = document.getElementById('input-box-wrapper');
+      const wordInput = document.getElementById('word-input');
+
+      const btnPruefen = document.getElementById('btn-pruefen');
+      const btnHilfe = document.getElementById('btn-hilfe');
+      const btnLoesung = document.getElementById('btn-loesung');
+      const btnReshuffle = document.getElementById('btn-reshuffle');
+
+      const feedbackBanner = document.getElementById('feedback-banner');
+      const hilfePanel = document.getElementById('hilfe-panel');
+      const scrambledOutput = document.getElementById('scrambled-output');
+      const loesungPanel = document.getElementById('loesung-panel');
+      const loesungOutput = document.getElementById('loesung-output');
+
+      const btnZurueck = document.getElementById('btn-zurueck');
+      const btnWeiter = document.getElementById('btn-weiter');
+      const btnWeiterText = document.getElementById('btn-weiter-text');
+
+      const completionScreen = document.getElementById('completion-screen');
+      const summaryCardsGrid = document.getElementById('summary-cards-grid');
+      const btnBackToTasks = document.getElementById('btn-back-to-tasks');
+      const btnNochmal = document.getElementById('btn-nochmal');
+
+      // 4. Helper Functions
+      function scrambleWord(word) {
+        const upper = word.toUpperCase();
+        const chars = upper.split('');
+        if (chars.length <= 1) return upper;
+        let shuffled = [...chars];
+        let tries = 0;
+        do {
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+          tries++;
+        } while (shuffled.join('') === upper && tries < 20);
+        return shuffled.join(' ');
+      }
+
+      function normalizeAnswer(raw) {
+        let cleaned = raw.trim().replace(/\s+/g, ' ').toLowerCase();
+        if (cleaned.startsWith('das ')) {
+          cleaned = cleaned.slice(4).trim();
+        }
+        return cleaned;
+      }
+
+      function renderLetterSlots(word, reveal) {
+        letterSlots.innerHTML = '';
+        for (let i = 0; i < word.length; i++) {
+          const slot = document.createElement('span');
+          if (reveal) {
+            slot.textContent = word[i];
+            slot.className = 'inline-flex items-center justify-center min-w-[1.35rem] h-8 px-1 rounded-lg bg-sage-100 text-sage-700 font-display font-bold text-lg border border-sage-200';
+          } else {
+            slot.textContent = '_';
+            slot.className = 'inline-flex items-center justify-center w-4 sm:w-5 h-8 text-slate-700 font-display font-bold text-xl select-none';
+          }
+          letterSlots.appendChild(slot);
+        }
+      }
+
+      function updateImageDisplay(item) {
+        // Priority 1: User-uploaded photo in current session
+        if (item.uploadedUrl) {
+          housePhoto.src = item.uploadedUrl;
+          housePhoto.classList.remove('hidden');
+          houseSvgContainer.classList.add('hidden');
+          fallbackHintBar.classList.add('hidden');
+          return;
+        }
+
+        // Priority 2: Local file in same folder (e.g. Einfamilienhaus.jpg / .jfif)
+        let attemptIndex = 0;
+        const tryLocalFile = () => {
+          if (attemptIndex >= item.localFiles.length) {
+            // Priority 3: Built-in high-resolution architectural SVG fallback
+            housePhoto.classList.add('hidden');
+            houseSvgContainer.innerHTML = item.svg;
+            houseSvgContainer.classList.remove('hidden');
+            fallbackHintBar.classList.remove('hidden');
+            return;
+          }
+          const candidate = item.localFiles[attemptIndex++];
+          housePhoto.onerror = tryLocalFile;
+          housePhoto.onload = () => {
+            housePhoto.classList.remove('hidden');
+            houseSvgContainer.classList.add('hidden');
+            fallbackHintBar.classList.add('hidden');
+            photoStatusBadge.textContent = 'Ansicht: Originalfotos';
+          };
+          housePhoto.src = candidate;
+        };
+
+        tryLocalFile();
+      }
+
+      function renderProgress() {
+        const total = ITEMS.length;
+        const solvedCount = state.filter((s) => s.solved || s.showSolution).length;
+
+        progressLabel.textContent = `Aufgabe ${currentIndex + 1} von ${total}`;
+        solvedBadge.textContent = `${solvedCount} von ${total} gelöst`;
+        progressBarFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+        stepPills.innerHTML = '';
+        ITEMS.forEach((item, idx) => {
+          const st = state[idx];
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.setAttribute('aria-label', `Aufgabe ${idx + 1}`);
+          pill.title = `Aufgabe ${idx + 1}`;
+
+          let bgClass = 'bg-sand hover:bg-amber-300/70';
+          if (st.solved) {
+            bgClass = 'bg-sage-500 hover:bg-sage-600';
+          } else if (st.showSolution) {
+            bgClass = 'bg-mutedslate-500 hover:bg-mutedslate-600';
+          } else if (idx === currentIndex) {
+            bgClass = 'bg-tealbrand-600';
+          }
+
+          const ringClass = idx === currentIndex ? 'ring-2 ring-offset-2 ring-tealbrand-600' : '';
+          pill.className = `h-2.5 rounded-full transition-all cursor-pointer ${bgClass} ${ringClass}`;
+          pill.addEventListener('click', () => {
+            currentIndex = idx;
+            showGameView();
+            renderTask();
+          });
+          stepPills.appendChild(pill);
+        });
+      }
+
+      function renderTask() {
+        const item = ITEMS[currentIndex];
+        const st = state[currentIndex];
+        const total = ITEMS.length;
+
+        renderProgress();
+        updateImageDisplay(item);
+
+        // Article & Letter Slots
+        fixedArticle.textContent = item.article;
+        charCountBadge.textContent = `${item.word.length} Buchstaben`;
+        renderLetterSlots(item.word, st.solved || st.showSolution);
+
+        // Input Value & Border Styling
+        wordInput.value = st.input;
+        inputBoxWrapper.classList.remove('border-sage-500', 'border-terracotta-500', 'border-tealbrand-200');
+        if (st.status === 'correct') {
+          inputBoxWrapper.classList.add('border-sage-500');
+        } else if (st.status === 'incorrect') {
+          inputBoxWrapper.classList.add('border-terracotta-500');
+        } else {
+          inputBoxWrapper.classList.add('border-tealbrand-200');
+        }
+
+        // Feedback Banner
+        if (st.status === 'correct') {
+          feedbackBanner.textContent = 'Richtig! Sehr gut!';
+          feedbackBanner.className = 'rounded-2xl p-3.5 text-sm sm:text-base font-bold border bg-sage-50 border-sage-200 text-sage-700 animate-fade-in';
+        } else if (st.status === 'incorrect') {
+          feedbackBanner.textContent = 'Leider falsch. Versuch es noch einmal!';
+          feedbackBanner.className = 'rounded-2xl p-3.5 text-sm sm:text-base font-bold border bg-terracotta-50 border-terracotta-200 text-terracotta-700 animate-fade-in';
+        } else {
+          feedbackBanner.className = 'hidden';
+        }
+
+        // Hilfe! Panel
+        if (st.showHelp) {
+          scrambledOutput.textContent = st.scrambled;
+          hilfePanel.classList.remove('hidden');
+        } else {
+          hilfePanel.classList.add('hidden');
+        }
+
+        // Lösung Panel
+        if (st.showSolution) {
+          loesungOutput.textContent = `${item.article} ${item.word}`;
+          loesungPanel.classList.remove('hidden');
+        } else {
+          loesungPanel.classList.add('hidden');
+        }
+
+        // Navigation Buttons
+        btnZurueck.disabled = currentIndex === 0;
+        const allDone = state.every((s) => s.solved || s.showSolution);
+        if (currentIndex === total - 1) {
+          btnWeiterText.textContent = allDone ? 'Ergebnis anzeigen >' : 'Abschließen >';
+        } else {
+          btnWeiterText.textContent = 'Nächste Aufgabe >';
+        }
+      }
+
+      function showGameView() {
+        completionScreen.classList.add('hidden');
+        progressSection.classList.remove('hidden');
+        gameCard.classList.remove('hidden');
+      }
+
+      function showCompletionView() {
+        progressSection.classList.add('hidden');
+        gameCard.classList.add('hidden');
+        completionScreen.classList.remove('hidden');
+
+        summaryCardsGrid.innerHTML = '';
+        ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'flex items-center gap-3 p-3 rounded-2xl bg-cream border border-sand';
+
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className = 'w-16 h-14 rounded-xl overflow-hidden bg-white border border-sand shrink-0 flex items-center justify-center';
+
+          if (item.uploadedUrl) {
+            const img = document.createElement('img');
+            img.src = item.uploadedUrl;
+            img.alt = item.word;
+            img.className = 'w-full h-full object-cover';
+            thumbWrap.appendChild(img);
+          } else {
+            const img = document.createElement('img');
+            img.src = item.localFiles[0];
+            img.alt = item.word;
+            img.className = 'w-full h-full object-cover';
+            img.onerror = () => {
+              thumbWrap.innerHTML = item.svg;
+            };
+            thumbWrap.appendChild(img);
+          }
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0';
+          info.innerHTML = `
+            <span class="block text-xs font-bold text-tealbrand-600">${item.article}</span>
+            <span class="block font-display text-base font-bold text-slate-900 truncate">${item.word}</span>
+          `;
+
+          card.appendChild(thumbWrap);
+          card.appendChild(info);
+          summaryCardsGrid.appendChild(card);
+        });
+      }
+
+      function checkCurrentAnswer() {
+        const item = ITEMS[currentIndex];
+        const st = state[currentIndex];
+        const userNorm = normalizeAnswer(wordInput.value);
+
+        if (!userNorm) {
+          inputBoxWrapper.classList.remove('animate-shake');
+          void inputBoxWrapper.offsetWidth;
+          inputBoxWrapper.classList.add('animate-shake');
+          wordInput.focus();
+          return;
+        }
+
+        if (userNorm === item.word.toLowerCase()) {
+          st.status = 'correct';
+          st.solved = true;
+          st.input = item.word;
+        } else {
+          st.status = 'incorrect';
+          inputBoxWrapper.classList.remove('animate-shake');
+          void inputBoxWrapper.offsetWidth;
+          inputBoxWrapper.classList.add('animate-shake');
+        }
+
+        renderTask();
+      }
+
+      // 5. Event Listeners
+      wordInput.addEventListener('input', (e) => {
+        const st = state[currentIndex];
+        st.input = e.target.value;
+        if (st.status === 'incorrect') {
+          st.status = null;
+          feedbackBanner.className = 'hidden';
+          inputBoxWrapper.classList.remove('border-terracotta-500');
+          inputBoxWrapper.classList.add('border-tealbrand-200');
+        }
+      });
+
+      wordInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkCurrentAnswer();
+        }
+      });
+
+      btnPruefen.addEventListener('click', checkCurrentAnswer);
+
+      btnHilfe.addEventListener('click', () => {
+        const st = state[currentIndex];
+        st.showHelp = true;
+        renderTask();
+      });
+
+      btnReshuffle.addEventListener('click', () => {
+        const item = ITEMS[currentIndex];
+        const st = state[currentIndex];
+        st.scrambled = scrambleWord(item.word);
+        renderTask();
+      });
+
+      btnLoesung.addEventListener('click', () => {
+        const item = ITEMS[currentIndex];
+        const st = state[currentIndex];
+        st.showSolution = true;
+        st.input = item.word;
+        renderTask();
+      });
+
+      btnZurueck.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderTask();
+          wordInput.focus();
+        }
+      });
+
+      btnWeiter.addEventListener('click', () => {
+        if (currentIndex < ITEMS.length - 1) {
+          currentIndex++;
+          renderTask();
+          wordInput.focus();
+        } else {
+          showCompletionView();
+        }
+      });
+
+      btnBackToTasks.addEventListener('click', () => {
+        currentIndex = 0;
+        showGameView();
+        renderTask();
+      });
+
+      btnNochmal.addEventListener('click', () => {
+        ITEMS.forEach((item, idx) => {
+          state[idx] = {
+            input: '',
+            status: null,
+            solved: false,
+            showHelp: false,
+            scrambled: scrambleWord(item.word),
+            showSolution: false
+          };
+        });
+        currentIndex = 0;
+        showGameView();
+        renderTask();
+        wordInput.focus();
+      });
+
+      // Multi-file Image Upload Handler (matches user's 7 attached JPGs by filename)
+      const openPhotoPicker = () => photoUploadInput.click();
+      btnLoadPhotos.addEventListener('click', openPhotoPicker);
+      btnInlineLoadPhotos.addEventListener('click', openPhotoPicker);
+
+      photoUploadInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        let matchedCount = 0;
+        files.forEach((file) => {
+          const lowerName = file.name.toLowerCase();
+          // Match longest key first so 'mehrfamilienhaus' matches before 'einfamilienhaus'
+          const sortedItems = [...ITEMS].sort((a, b) => b.key.length - a.key.length);
+          const match = sortedItems.find((item) => lowerName.includes(item.key));
+          if (match) {
+            if (match.uploadedUrl) {
+              URL.revokeObjectURL(match.uploadedUrl);
+            }
+            match.uploadedUrl = URL.createObjectURL(file);
+            matchedCount++;
+          }
+        });
+
+        const totalLoaded = ITEMS.filter((i) => i.uploadedUrl).length;
+        if (matchedCount > 0) {
+          photoStatusBadge.textContent = `Eigene Fotos: ${totalLoaded} / 7 aktiv`;
+          photoStatusBadge.className = 'text-xs font-semibold text-sage-700 bg-sage-50 border border-sage-200 px-3 py-1.5 rounded-xl';
+          uploadToastText.textContent = `${matchedCount} Foto(s) erfolgreich zugeordnet (${totalLoaded} von 7 aktiv)!`;
+          uploadToast.classList.remove('hidden');
+          renderTask();
+        } else {
+          uploadToastText.textContent = 'Keine passenden Dateinamen gefunden (z. B. Einfamilienhaus.jpg, Bauernhaus.jpg ...).';
+          uploadToast.classList.remove('hidden');
+        }
+
+        photoUploadInput.value = '';
+      });
+
+      btnCloseToast.addEventListener('click', () => {
+        uploadToast.classList.add('hidden');
+      });
+
+      // Initial Render
+      renderTask();
+    });
+  </script>
+</body>
+</html>
